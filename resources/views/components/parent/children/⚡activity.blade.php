@@ -39,7 +39,7 @@ new class extends Component
                 <div class="flex-1">
                     <div class="flex items-center justify-between">
                         <flux:text font="semibold">{{ ucfirst(str_replace('_', ' ', $log->activity_type)) }}</flux:text>
-                        <flux:text size="xs" color="zinc">{{ $log->created_at->diffForHumans() }}</flux:text>
+                        <flux:text size="xs" variant="subtle">{{ $log->created_at->diffForHumans() }}</flux:text>
                     </div>
                     
                     <div class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">

@@ -74,7 +74,7 @@ new class extends Component
             </div>
         @empty
             <div class="p-8 text-center border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
-                <flux:text color="zinc">{{ __('No active codes. Generate one to get started.') }}</flux:text>
+                <flux:text variant="subtle">{{ __('No active codes. Generate one to get started.') }}</flux:text>
             </div>
         @endforelse
     </div>

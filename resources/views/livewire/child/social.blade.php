@@ -16,7 +16,7 @@
                 <div class="flex flex-col items-center text-center">
                     <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($result->pseudonym) }}&color=3B82F6&background=DBEAFE&size=128" class="w-24 h-24 mb-4 rounded-3xl shadow-inner" />
                     <flux:heading size="lg">{{ $result->pseudonym }}</flux:heading>
-                    <flux:text size="sm" color="zinc">{{ __('KidiNet Member') }}</flux:text>
+                    <flux:text size="sm" variant="subtle">{{ __('KidiNet Member') }}</flux:text>
                     
                     <flux:button wire:click="startExternalConversation('{{ $result->id }}')" variant="primary" icon="chat-bubble-left-right" class="mt-6 w-full">
                         {{ __('Say Hello!') }}
@@ -28,7 +28,7 @@
 
     @if(strlen($search) >= 3 && count($searchResults) === 0)
         <div class="text-center py-12">
-            <flux:text color="zinc">{{ __('No friends found with that name. Try something else!') }}</flux:text>
+            <flux:text variant="subtle">{{ __('No friends found with that name. Try something else!') }}</flux:text>
         </div>
     @endif
 </div>

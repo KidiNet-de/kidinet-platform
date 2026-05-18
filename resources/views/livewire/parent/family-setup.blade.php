@@ -20,6 +20,6 @@
     </form>
 
     <div class="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-800 text-center">
-        <flux:text size="xs" color="zinc">{{ __('You can invite other guardians to your family once it\'s created.') }}</flux:text>
+        <flux:text size="xs" variant="subtle">{{ __('You can invite other guardians to your family once it\'s created.') }}</flux:text>
     </div>
 </div>

@@ -65,13 +65,13 @@ new class extends Component
                     
                     <div class="space-y-2">
                         <div class="flex items-center justify-between text-sm">
-                            <flux:text color="zinc">{{ __('Content Level:') }}</flux:text>
+                            <flux:text variant="subtle">{{ __('Content Level:') }}</flux:text>
                             <flux:badge size="sm" color="{{ $child->content_level === 'strict' ? 'green' : 'orange' }}">
                                 {{ ucfirst($child->content_level) }}
                             </flux:badge>
                         </div>
                         <div class="flex items-center justify-between text-sm">
-                            <flux:text color="zinc">{{ __('Messenger:') }}</flux:text>
+                            <flux:text variant="subtle">{{ __('Messenger:') }}</flux:text>
                             <flux:text font="medium">{{ $child->messenger_enabled ? __('Enabled') : __('Disabled') }}</flux:text>
                         </div>
                     </div>

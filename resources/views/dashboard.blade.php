@@ -28,7 +28,7 @@
                         <div class="h-2 w-2 rounded-full bg-green-500"></div>
                         <flux:text size="sm">{{ __('Walled Garden Active') }}</flux:text>
                     </div>
-                    <flux:text size="xs" color="zinc" class="mt-2">{{ __('All child traffic is being routed through the secure proxy.') }}</flux:text>
+                    <flux:text size="xs" variant="subtle" class="mt-2">{{ __('All child traffic is being routed through the secure proxy.') }}</flux:text>
                 </div>
             </div>
 
@@ -54,11 +54,11 @@
                                     <span class="italic">{{ str_replace('_', ' ', $log->activity_type) }}</span>
                                 </flux:text>
                             </div>
-                            <flux:text color="zinc" size="xs">{{ $log->created_at->diffForHumans() }}</flux:text>
+                            <flux:text variant="subtle" size="xs">{{ $log->created_at->diffForHumans() }}</flux:text>
                         </div>
                     @empty
                         <div class="flex h-full items-center justify-center py-8">
-                            <flux:text color="zinc">{{ __('No recent activity to show.') }}</flux:text>
+                            <flux:text variant="subtle">{{ __('No recent activity to show.') }}</flux:text>
                         </div>
                     @endforelse
                 </div>

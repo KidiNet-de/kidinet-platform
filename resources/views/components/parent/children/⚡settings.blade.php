@@ -116,7 +116,7 @@ new class extends Component
                                 <flux:heading size="sm">{{ $app->name }}</flux:heading>
                                 <flux:checkbox wire:model="active_apps" :value="$app->id" />
                             </div>
-                            <flux:text size="xs" color="zinc" class="mt-1">{{ $app->description }}</flux:text>
+                            <flux:text size="xs" variant="subtle" class="mt-1">{{ $app->description }}</flux:text>
                         </div>
                     </div>
                 @endforeach

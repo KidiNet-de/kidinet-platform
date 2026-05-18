@@ -103,7 +103,7 @@ new class extends Component
 
         <div class="flex-1 overflow-y-auto">
             <div class="p-4 space-y-4">
-                <flux:text size="xs" font="semibold" color="zinc" class="uppercase tracking-wider">{{ __('Your Siblings') }}</flux:text>
+                <flux:text size="xs" font="semibold" variant="subtle" class="uppercase tracking-wider">{{ __('Your Siblings') }}</flux:text>
                 <div class="space-y-2">
                     @foreach($otherChildren as $sibling)
                         <button wire:click="startConversation('{{ $sibling->id }}')" class="w-full flex items-center space-x-3 p-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 transition">
@@ -115,7 +115,7 @@ new class extends Component
 
                 <flux:separator />
 
-                <flux:text size="xs" font="semibold" color="zinc" class="uppercase tracking-wider">{{ __('Recent Chats') }}</flux:text>
+                <flux:text size="xs" font="semibold" variant="subtle" class="uppercase tracking-wider">{{ __('Recent Chats') }}</flux:text>
                 <div class="space-y-2">
                     @foreach($conversations as $conv)
                         @php $otherParticipant = $conv->participants->where('id', '!=', $activeChild->id)->first(); @endphp
@@ -124,7 +124,7 @@ new class extends Component
                             <div class="flex-1 text-left min-w-0">
                                 <flux:text size="sm" font="medium" class="truncate">{{ $otherParticipant->pseudonym ?? __('Unknown Child') }}</flux:text>
                                 @if($conv->messages->first())
-                                    <flux:text size="xs" color="zinc" class="truncate">{{ $conv->messages->first()->content }}</flux:text>
+                                    <flux:text size="xs" variant="subtle" class="truncate">{{ $conv->messages->first()->content }}</flux:text>
                                 @endif
                             </div>
                         </button>
@@ -168,7 +168,7 @@ new class extends Component
                     <flux:icon icon="chat-bubble-left-right" class="text-indigo-600" />
                 </div>
                 <flux:heading size="lg">{{ __('Start Chatting!') }}</flux:heading>
-                <flux:text color="zinc" class="max-w-xs mx-auto">{{ __('Pick a sibling from the list on the left to start a conversation.') }}</flux:text>
+                <flux:text variant="subtle" class="max-w-xs mx-auto">{{ __('Pick a sibling from the list on the left to start a conversation.') }}</flux:text>
             </div>
         @endif
     </div>
