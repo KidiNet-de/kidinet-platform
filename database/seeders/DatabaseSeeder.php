@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\ChildProfile;
+use App\Models\Family;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,11 +14,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $family = Family::factory()->create([
+            'name' => 'Demo Family',
+        ]);
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'family_id' => $family->id,
+            'name' => 'Test Parent',
+            'email' => 'parent@example.com',
+        ]);
+
+        ChildProfile::factory()->count(2)->create([
+            'family_id' => $family->id,
         ]);
     }
 }
