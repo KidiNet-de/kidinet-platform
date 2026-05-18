@@ -5,10 +5,19 @@ use App\Livewire\Child\Login;
 use App\Models\ChildProfile;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::get('/', function () {
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
+
+    return view('lander.index');
+})->name('home');
+
+Route::view('/lander', 'lander.index')->name('lander');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::view('net', 'dashboard')->name('dashboard');
+    Route::redirect('dashboard', 'net'); // Redirect old dashboard to /net
 
     Route::prefix('parent')->name('parent.')->group(function () {
         // Children Management
