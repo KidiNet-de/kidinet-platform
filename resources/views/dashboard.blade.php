@@ -1,4 +1,4 @@
-<x-layouts.app>
+<x-layouts::app>
     <div class="flex h-full w-full flex-col gap-4 p-4">
         <div class="grid auto-rows-min gap-4 md:grid-cols-3">
             <div class="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 bg-white dark:bg-zinc-900 shadow-sm">
@@ -61,4 +61,4 @@
             </div>
         </div>
     </div>
-</x-layouts.app>
+</x-layouts::app>

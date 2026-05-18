@@ -18,6 +18,10 @@ new class extends Component
         $this->activeChild = $activeChild;
         $this->loadOtherChildren();
         $this->loadConversations();
+
+        if (session()->has('active_conversation_id')) {
+            $this->selectConversation(session()->pull('active_conversation_id'));
+        }
     }
 
     public function loadOtherChildren()
