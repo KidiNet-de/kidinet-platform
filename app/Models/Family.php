@@ -38,4 +38,20 @@ class Family extends Model
     {
         return $this->hasMany(DomainWhitelist::class);
     }
+
+    /**
+     * Get the conversations for the family.
+     */
+    public function conversations(): HasMany
+    {
+        return $this->hasMany(Conversation::class);
+    }
+
+    /**
+     * Get the parent codes for the family.
+     */
+    public function parentCodes(): HasMany
+    {
+        return $this->hasMany(ParentCode::class);
+    }
 }

@@ -1,0 +1,109 @@
+<?php
+
+use App\Models\ChildProfile;
+use Livewire\Component;
+use Illuminate\Validation\Rule;
+
+new class extends Component
+{
+    public ChildProfile $child;
+
+    public $pseudonym;
+    public $birth_year;
+    public $content_level;
+    public $messenger_enabled;
+    public $new_password;
+
+    public function mount(ChildProfile $child)
+    {
+        $this->child = $child;
+        $this->pseudonym = $child->pseudonym;
+        $this->birth_year = $child->birth_year;
+        $this->content_level = $child->content_level;
+        $this->messenger_enabled = $child->messenger_enabled;
+    }
+
+    public function save()
+    {
+        $this->validate([
+            'pseudonym' => ['required', 'string', 'max:100'],
+            'birth_year' => ['required', 'integer', 'min:1900', 'max:' . now()->year],
+            'content_level' => ['required', Rule::in(['strict', 'moderate', 'custom'])],
+            'messenger_enabled' => ['boolean'],
+            'new_password' => ['nullable', 'string', 'min:4'],
+        ]);
+
+        $data = [
+            'pseudonym' => $this->pseudonym,
+            'birth_year' => $this->birth_year,
+            'content_level' => $this->content_level,
+            'messenger_enabled' => $this->messenger_enabled,
+        ];
+
+        if ($this->new_password) {
+            $data['password'] = $this->new_password;
+        }
+
+        $this->child->update($data);
+
+        flux()->toast(text: __('Settings updated successfully.'), variant: 'success');
+    }
+};
+?>
+
+<div class="space-y-8">
+    <flux:heading size="xl">{{ __('Access Settings for :name', ['name' => $child->pseudonym]) }}</flux:heading>
+
+    <form wire:submit="save" class="space-y-6 max-w-2xl">
+        <flux:field>
+            <flux:label>{{ __('Pseudonym') }}</flux:label>
+            <flux:input wire:model="pseudonym" />
+            <flux:error name="pseudonym" />
+        </flux:field>
+
+        <flux:field>
+            <flux:label>{{ __('Birth Year') }}</flux:label>
+            <flux:input type="number" wire:model="birth_year" />
+            <flux:error name="birth_year" />
+        </flux:field>
+
+        <flux:field>
+            <flux:label>{{ __('Content Filtering Level') }}</flux:label>
+            <flux:select wire:model="content_level">
+                <flux:select.option value="strict">{{ __('Strict (Allowlist only)') }}</flux:select.option>
+                <flux:select.option value="moderate">{{ __('Moderate (Filtered search)') }}</flux:select.option>
+                <flux:select.option value="custom">{{ __('Custom (Manual overrides)') }}</flux:select.option>
+            </flux:select>
+            <flux:error name="content_level" />
+        </flux:field>
+
+        <flux:separator />
+
+        <div class="space-y-4">
+            <flux:heading size="lg">{{ __('Features & Permissions') }}</flux:heading>
+            
+            <flux:field variant="inline">
+                <flux:switch wire:model="messenger_enabled" />
+                <flux:label>{{ __('Enable Messenger') }}</flux:label>
+                <flux:description>{{ __('Allow the child to chat with other children in the family.') }}</flux:description>
+            </flux:field>
+        </div>
+
+        <flux:separator />
+
+        <div class="space-y-4">
+            <flux:heading size="lg">{{ __('Child Authentication') }}</flux:heading>
+            <flux:text size="sm">{{ __('Set an optional password if you want the child to be able to log in manually on shared devices.') }}</flux:text>
+            
+            <flux:field>
+                <flux:label>{{ __('New Child Password') }}</flux:label>
+                <flux:input type="password" wire:model="new_password" placeholder="{{ __('Leave blank to keep current') }}" />
+                <flux:error name="new_password" />
+            </flux:field>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <flux:button type="submit" variant="primary">{{ __('Save Changes') }}</flux:button>
+        </div>
+    </form>
+</div>

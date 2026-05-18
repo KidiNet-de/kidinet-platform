@@ -14,7 +14,7 @@ Route::get('/', function () {
     return response()->json([
         'message' => __('messages.api_v1_root'),
         'status' => 'ok',
-        'version' => 'v1'
+        'version' => 'v1',
     ]);
 });
 

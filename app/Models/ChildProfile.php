@@ -21,7 +21,38 @@ class ChildProfile extends Model implements HasMedia
         'pseudonym',
         'birth_year',
         'content_level',
+        'password',
+        'messenger_enabled',
     ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'password' => 'hashed',
+            'messenger_enabled' => 'boolean',
+        ];
+    }
+
+    /**
+     * Get the conversations that the child profile is part of.
+     */
+    public function conversations(): BelongsToMany
+    {
+        return $this->belongsToMany(Conversation::class, 'conversation_participants');
+    }
+
+    /**
+     * Get the messages sent by the child profile.
+     */
+    public function sentMessages(): HasMany
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
 
     /**
      * Get the family that owns the child profile.
