@@ -85,4 +85,14 @@ class ChildProfile extends Model implements HasMedia
     {
         return $this->hasMany(LlmChatSession::class);
     }
+
+    /**
+     * Get the applications activated for the child profile.
+     */
+    public function applications(): BelongsToMany
+    {
+        return $this->belongsToMany(Application::class, 'child_application')
+            ->withPivot('settings', 'is_enabled')
+            ->withTimestamps();
+    }
 }

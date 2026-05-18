@@ -13,6 +13,7 @@ new class extends Component
     public $content_level;
     public $messenger_enabled;
     public $new_password;
+    public $active_apps = [];
 
     public function mount(ChildProfile $child)
     {
@@ -21,6 +22,7 @@ new class extends Component
         $this->birth_year = $child->birth_year;
         $this->content_level = $child->content_level;
         $this->messenger_enabled = $child->messenger_enabled;
+        $this->active_apps = $child->applications()->pluck('application_id')->toArray();
     }
 
     public function save()
@@ -46,7 +48,15 @@ new class extends Component
 
         $this->child->update($data);
 
+        // Sync Applications
+        $this->child->applications()->sync($this->active_apps);
+
         flux()->toast(text: __('Settings updated successfully.'), variant: 'success');
+    }
+
+    public function getAvailableAppsProperty()
+    {
+        return \App\Models\Application::where('is_active', true)->get();
     }
 };
 ?>
@@ -87,6 +97,30 @@ new class extends Component
                 <flux:label>{{ __('Enable Messenger') }}</flux:label>
                 <flux:description>{{ __('Allow the child to chat with other children in the family.') }}</flux:description>
             </flux:field>
+        </div>
+
+        <flux:separator />
+
+        <div class="space-y-4">
+            <flux:heading size="lg">{{ __('Activated Applications') }}</flux:heading>
+            <flux:text size="sm">{{ __('Enable specialized modules for this child profile.') }}</flux:text>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($this->availableApps as $app)
+                    <div wire:key="app-{{ $app->id }}" class="p-4 border border-zinc-200 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 shadow-sm flex items-start space-x-4">
+                        <div class="bg-indigo-100 dark:bg-indigo-900/30 p-2 rounded-lg text-indigo-600">
+                            <flux:icon :icon="$app->icon" />
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <flux:heading size="sm">{{ $app->name }}</flux:heading>
+                                <flux:checkbox wire:model="active_apps" :value="$app->id" />
+                            </div>
+                            <flux:text size="xs" color="zinc" class="mt-1">{{ $app->description }}</flux:text>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
         </div>
 
         <flux:separator />

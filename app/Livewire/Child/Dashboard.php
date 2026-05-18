@@ -16,6 +16,10 @@ class Dashboard extends Component
 
     public $error = '';
 
+    public $currentApp = 'home'; // Default app
+
+    protected $queryString = ['currentApp' => ['as' => 'app']];
+
     public function mount()
     {
         $childId = session('active_child_id');
@@ -23,7 +27,17 @@ class Dashboard extends Component
             return redirect()->route('child.login');
         }
 
-        $this->activeChild = ChildProfile::findOrFail($childId);
+        $this->activeChild = ChildProfile::with('applications')->findOrFail($childId);
+
+        // Handle direct redirect from Social to Messenger
+        if (request()->has('app')) {
+            $this->currentApp = request()->get('app');
+        }
+    }
+
+    public function switchApp($appSlug)
+    {
+        $this->currentApp = $appSlug;
     }
 
     public function verifyParentCode()

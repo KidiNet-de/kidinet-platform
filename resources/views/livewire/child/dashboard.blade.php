@@ -4,17 +4,23 @@
         <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($activeChild->pseudonym) }}&color=7F9CF5&background=EBF4FF&size=64" class="w-16 h-16 ring-4 ring-indigo-400" />
         
         <div class="flex-1 flex flex-col space-y-6">
-            <button class="p-3 bg-white/20 rounded-2xl text-white hover:bg-white/30 transition">
+            <button wire:click="switchApp('home')" class="p-3 rounded-2xl transition {{ $currentApp === 'home' ? 'bg-white text-indigo-600' : 'bg-white/10 text-white/70 hover:bg-white/20' }}">
                 <flux:icon icon="home" size="lg" />
             </button>
-            @if($activeChild->messenger_enabled)
-                <button class="p-3 bg-white/10 rounded-2xl text-white/70 hover:bg-white/30 hover:text-white transition">
+
+            @foreach($activeChild->applications as $app)
+                @if($app->pivot->is_enabled)
+                    <button wire:click="switchApp('{{ $app->slug }}')" class="p-3 rounded-2xl transition {{ $currentApp === $app->slug ? 'bg-white text-indigo-600' : 'bg-white/10 text-white/70 hover:bg-white/20' }}">
+                        <flux:icon :icon="$app->icon" size="lg" />
+                    </button>
+                @endif
+            @endforeach
+
+            @if($activeChild->messenger_enabled && !$activeChild->applications->contains('slug', 'kidi-messenger'))
+                <button wire:click="switchApp('messenger')" class="p-3 rounded-2xl transition {{ $currentApp === 'messenger' ? 'bg-white text-indigo-600' : 'bg-white/10 text-white/70 hover:bg-white/20' }}">
                     <flux:icon icon="chat-bubble-left-right" size="lg" />
                 </button>
             @endif
-            <button class="p-3 bg-white/10 rounded-2xl text-white/70 hover:bg-white/30 hover:text-white transition">
-                <flux:icon icon="globe-alt" size="lg" />
-            </button>
         </div>
 
         <div class="space-y-4">
@@ -31,25 +37,50 @@
     </div>
 
     <!-- Main Content -->
-    <div class="flex-1 flex flex-col p-8 bg-zinc-50 dark:bg-zinc-900/50">
+    <div class="flex-1 flex flex-col p-8 bg-zinc-50 dark:bg-zinc-900/50 overflow-hidden">
         <div class="flex items-center justify-between mb-8">
             <div>
                 <flux:heading size="xl">{{ __('Welcome back, :name!', ['name' => $activeChild->pseudonym]) }}</flux:heading>
-                <flux:text>{{ __('What would you like to do today?') }}</flux:text>
+                <flux:text>{{ __('Exploring: :app', ['app' => ucfirst(str_replace('-', ' ', $currentApp))]) }}</flux:text>
             </div>
             @if($isUnlocked)
                 <flux:badge color="orange" icon="lock-open">{{ __('Guardian Access Active') }}</flux:badge>
             @endif
         </div>
 
-        <div class="flex-1">
-            @if($activeChild->messenger_enabled)
+        <div class="flex-1 overflow-y-auto">
+            @if($currentApp === 'home')
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach($activeChild->applications as $app)
+                        <button wire:click="switchApp('{{ $app->slug }}')" class="p-8 bg-white dark:bg-zinc-900 rounded-[2rem] shadow-lg text-center hover:scale-105 transition border-4 border-transparent hover:border-indigo-400">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/30 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 text-indigo-600">
+                                <flux:icon :icon="$app->icon" class="w-10 h-10" />
+                            </div>
+                            <flux:heading size="lg">{{ $app->name }}</flux:heading>
+                            <flux:text size="sm" class="mt-2">{{ $app->description }}</flux:text>
+                        </button>
+                    @endforeach
+                    
+                    @if($activeChild->messenger_enabled)
+                         <button wire:click="switchApp('messenger')" class="p-8 bg-white dark:bg-zinc-900 rounded-[2rem] shadow-lg text-center hover:scale-105 transition border-4 border-transparent hover:border-indigo-400">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/30 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 text-indigo-600">
+                                <flux:icon icon="chat-bubble-left-right" class="w-10 h-10" />
+                            </div>
+                            <flux:heading size="lg">{{ __('Messenger') }}</flux:heading>
+                            <flux:text size="sm" class="mt-2">{{ __('Chat with your siblings.') }}</flux:text>
+                        </button>
+                    @endif
+                </div>
+            @elseif($currentApp === 'messenger')
                 <livewire:child.messenger.chat :activeChild="$activeChild" />
+            @elseif($currentApp === 'kidi-social')
+                <livewire:child.social :activeChild="$activeChild" />
             @else
                 <div class="h-full flex flex-col items-center justify-center text-center">
-                    <flux:icon icon="lock-closed" size="xl" class="text-zinc-300 dark:text-zinc-700 mb-4" />
-                    <flux:heading size="lg">{{ __('Features Restricted') }}</flux:heading>
-                    <flux:text>{{ __('Ask your parents to enable the messenger for you!') }}</flux:text>
+                    <flux:icon icon="puzzle-piece" size="xl" class="text-zinc-300 dark:text-zinc-700 mb-4" />
+                    <flux:heading size="lg">{{ __('App Loading...') }}</flux:heading>
+                    <flux:text>{{ __('The :app application is under construction.', ['app' => $currentApp]) }}</flux:text>
+                    <flux:button wire:click="switchApp('home')" variant="ghost" class="mt-4">{{ __('Go Home') }}</flux:button>
                 </div>
             @endif
         </div>
