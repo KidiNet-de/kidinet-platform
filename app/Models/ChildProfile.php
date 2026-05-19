@@ -26,6 +26,8 @@ class ChildProfile extends Model implements HasMedia
         'messenger_enabled',
         'avatar_type',
         'avatar_icon',
+        'social_discovery_enabled',
+        'social_bio',
     ];
 
     /**
@@ -38,6 +40,7 @@ class ChildProfile extends Model implements HasMedia
         return [
             'password' => 'hashed',
             'messenger_enabled' => 'boolean',
+            'social_discovery_enabled' => 'boolean',
         ];
     }
 

@@ -110,7 +110,7 @@ class Profile extends Component
             'user', 'identification', 'star', 'heart', 'moon', 'sun', 'cloud', 'fire', 'bolt',
             'academic-cap', 'beaker', 'briefcase', 'camera', 'gift', 'globe-alt', 'home',
             'key', 'light-bulb', 'map', 'microphone', 'musical-note', 'paint-brush',
-            'puzzle-piece', 'rocket', 'shopping-bag', 'trophy',
+            'puzzle-piece', 'rocket-launch', 'shopping-bag', 'trophy',
         ];
     }
 
@@ -164,7 +164,7 @@ class Profile extends Component
                         <flux:input type="file" wire:model="avatar_image" accept="image/*" />
                         <flux:error name="avatar_image" />
                         
-                        @if ($avatar_image)
+                        @if ($avatar_image && method_exists($avatar_image, 'temporaryUrl'))
                             <div class="mt-4">
                                 <img src="{{ $avatar_image->temporaryUrl() }}" class="size-20 rounded-full object-cover border-2 border-indigo-500 shadow-sm">
                             </div>

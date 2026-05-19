@@ -57,3 +57,20 @@ new class extends Component
                         @elseif($log->activity_type === 'search')
                             <p>{{ __('Searched for:') }} <span class="font-bold italic">"{{ $log->metadata['query'] ?? '...' }}"</span></p>
                         @elseif($log->activity_type === 'youtube_watch')
+                             <p>{{ __('Watched Video ID:') }} <span class="font-mono">{{ $log->metadata['video_id'] ?? 'Unknown' }}</span></p>
+                            @if(isset($log->metadata['duration']))
+                                <p class="text-xs">{{ __('Duration: :min minutes', ['min' => round($log->metadata['duration'] / 60)]) }}</p>
+                            @endif
+                        @else
+                            <pre class="text-xs overflow-auto">{{ json_encode($log->metadata, JSON_PRETTY_PRINT) }}</pre>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="mt-4">
+        {{ $this->logs->links() }}
+    </div>
+</div>
