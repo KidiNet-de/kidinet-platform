@@ -32,6 +32,9 @@ class ChildProfileController extends Controller
             'pseudonym' => ['required', 'string', 'max:100'],
             'birth_year' => ['required', 'integer', 'min:1900', 'max:'.now()->year],
             'content_level' => ['required', Rule::in(['strict', 'moderate', 'custom'])],
+            'messenger_enabled' => ['sometimes', 'boolean'],
+            'avatar_type' => ['sometimes', Rule::in(['initials', 'icon', 'image'])],
+            'avatar_icon' => ['sometimes', 'nullable', 'string'],
         ]);
 
         $profile = $request->user()->family->childProfiles()->create($validated);
@@ -60,6 +63,9 @@ class ChildProfileController extends Controller
             'pseudonym' => ['sometimes', 'required', 'string', 'max:100'],
             'birth_year' => ['sometimes', 'required', 'integer', 'min:1900', 'max:'.now()->year],
             'content_level' => ['sometimes', 'required', Rule::in(['strict', 'moderate', 'custom'])],
+            'messenger_enabled' => ['sometimes', 'boolean'],
+            'avatar_type' => ['sometimes', Rule::in(['initials', 'icon', 'image'])],
+            'avatar_icon' => ['sometimes', 'nullable', 'string'],
         ]);
 
         $childProfile->update($validated);

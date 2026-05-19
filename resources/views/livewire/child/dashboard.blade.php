@@ -75,6 +75,8 @@
                 <livewire:child.messenger.chat :activeChild="$activeChild" />
             @elseif($currentApp === 'kidi-social')
                 <livewire:child.social :activeChild="$activeChild" />
+            @elseif($currentApp === 'kidi-browser')
+                <livewire:child.browser :activeChild="$activeChild" />
             @else
                 <div class="h-full flex flex-col items-center justify-center text-center">
                     <flux:icon icon="puzzle-piece" size="xl" class="text-zinc-300 dark:text-zinc-700 mb-4" />
