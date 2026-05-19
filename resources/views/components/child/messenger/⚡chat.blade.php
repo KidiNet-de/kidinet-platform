@@ -107,7 +107,7 @@ new class extends Component
                 <div class="space-y-2">
                     @foreach($otherChildren as $sibling)
                         <button wire:click="startConversation('{{ $sibling->id }}')" class="w-full flex items-center space-x-3 p-2 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 transition">
-                            <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($sibling->pseudonym) }}&color=7F9CF5&background=EBF4FF" size="sm" />
+                            <x-kidi-avatar :model="$sibling" size="sm" />
                             <flux:text size="sm" font="medium">{{ $sibling->pseudonym }}</flux:text>
                         </button>
                     @endforeach
@@ -120,7 +120,11 @@ new class extends Component
                     @foreach($conversations as $conv)
                         @php $otherParticipant = $conv->participants->where('id', '!=', $activeChild->id)->first(); @endphp
                         <button wire:click="selectConversation('{{ $conv->id }}')" class="w-full flex items-center space-x-3 p-2 rounded-lg transition {{ $activeConversation && $activeConversation->id === $conv->id ? 'bg-indigo-100 dark:bg-indigo-900/30 ring-1 ring-indigo-500' : 'hover:bg-zinc-200 dark:hover:bg-zinc-800' }}">
-                            <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($otherParticipant->pseudonym ?? __('Unknown Child')) }}&color=7F9CF5&background=EBF4FF" size="sm" />
+                            @if($otherParticipant)
+                                <x-kidi-avatar :model="$otherParticipant" size="sm" />
+                            @else
+                                <flux:avatar initials="?" size="sm" />
+                            @endif
                             <div class="flex-1 text-left min-w-0">
                                 <flux:text size="sm" font="medium" class="truncate">{{ $otherParticipant->pseudonym ?? __('Unknown Child') }}</flux:text>
                                 @if($conv->messages->first())
@@ -139,7 +143,11 @@ new class extends Component
         @if($activeConversation)
             @php $otherParticipant = $activeConversation->participants->where('id', '!=', $activeChild->id)->first(); @endphp
             <div class="p-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center space-x-4 bg-zinc-50 dark:bg-zinc-900">
-                <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($otherParticipant->pseudonym ?? __('Unknown Child')) }}&color=7F9CF5&background=EBF4FF" size="sm" />
+                @if($otherParticipant)
+                    <x-kidi-avatar :model="$otherParticipant" size="sm" />
+                @else
+                    <flux:avatar initials="?" size="sm" />
+                @endif
                 <flux:heading>{{ $otherParticipant->pseudonym ?? __('Unknown Child') }}</flux:heading>
             </div>
 

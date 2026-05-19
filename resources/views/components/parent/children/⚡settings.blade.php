@@ -3,9 +3,12 @@
 use App\Models\ChildProfile;
 use Livewire\Component;
 use Illuminate\Validation\Rule;
+use Livewire\WithFileUploads;
 
 new class extends Component
 {
+    use WithFileUploads;
+
     public ChildProfile $child;
 
     public $pseudonym;
@@ -15,6 +18,10 @@ new class extends Component
     public $new_password;
     public $active_apps = [];
 
+    public $avatar_type;
+    public $avatar_icon;
+    public $avatar_image;
+
     public function mount(ChildProfile $child)
     {
         $this->child = $child;
@@ -22,6 +29,8 @@ new class extends Component
         $this->birth_year = $child->birth_year;
         $this->content_level = $child->content_level;
         $this->messenger_enabled = $child->messenger_enabled;
+        $this->avatar_type = $child->avatar_type ?? 'initials';
+        $this->avatar_icon = $child->avatar_icon;
         $this->active_apps = $child->applications()->pluck('application_id')->toArray();
     }
 
@@ -33,6 +42,9 @@ new class extends Component
             'content_level' => ['required', Rule::in(['strict', 'moderate', 'custom'])],
             'messenger_enabled' => ['boolean'],
             'new_password' => ['nullable', 'string', 'min:4'],
+            'avatar_type' => ['required', Rule::in(['initials', 'icon', 'image'])],
+            'avatar_icon' => ['nullable', 'string'],
+            'avatar_image' => ['nullable', 'image', 'max:1024'], // 1MB Max
         ]);
 
         $data = [
@@ -40,6 +52,8 @@ new class extends Component
             'birth_year' => $this->birth_year,
             'content_level' => $this->content_level,
             'messenger_enabled' => $this->messenger_enabled,
+            'avatar_type' => $this->avatar_type,
+            'avatar_icon' => $this->avatar_icon,
         ];
 
         if ($this->new_password) {
@@ -47,6 +61,11 @@ new class extends Component
         }
 
         $this->child->update($data);
+
+        if ($this->avatar_image) {
+            $this->child->clearMediaCollection('avatar');
+            $this->child->addMedia($this->avatar_image)->toMediaCollection('avatar');
+        }
 
         // Sync Applications
         $this->child->applications()->sync($this->active_apps);
@@ -58,14 +77,28 @@ new class extends Component
     {
         return \App\Models\Application::where('is_active', true)->get();
     }
+
+    public function getAvatarIconsProperty()
+    {
+        return [
+            'user', 'identification', 'star', 'heart', 'moon', 'sun', 'cloud', 'fire', 'bolt', 
+            'academic-cap', 'beaker', 'briefcase', 'camera', 'gift', 'globe-alt', 'home', 
+            'key', 'light-bulb', 'map', 'microphone', 'musical-note', 'paint-brush', 
+            'puzzle-piece', 'rocket', 'shopping-bag', 'trophy'
+        ];
+    }
 };
 ?>
 
 <div class="space-y-8">
-    <flux:heading size="xl">{{ __('Access Settings for :name', ['name' => $child->pseudonym]) }}</flux:heading>
+    <div class="flex items-center space-x-4">
+        <x-kidi-avatar :model="$child" size="xl" />
+        <flux:heading size="xl">{{ __('Access Settings for :name', ['name' => $child->pseudonym]) }}</flux:heading>
+    </div>
 
     <flux:tabs variant="pills">
         <flux:tab name="basic" icon="adjustments-horizontal" checked>{{ __('Basic Settings') }}</flux:tab>
+        <flux:tab name="avatar" icon="user-circle">{{ __('Avatar') }}</flux:tab>
         <flux:tab name="web" icon="globe-alt">{{ __('Web Allowlist') }}</flux:tab>
         <flux:tab name="youtube" icon="play-circle">{{ __('YouTube') }}</flux:tab>
         <flux:tab name="apps" icon="puzzle-piece">{{ __('Applications') }}</flux:tab>
@@ -123,6 +156,60 @@ new class extends Component
                     <flux:button type="submit" variant="primary">{{ __('Save Basic Settings') }}</flux:button>
                 </div>
             </form>
+        </flux:panel>
+
+        <flux:panel name="avatar" class="mt-8">
+            <div class="max-w-2xl space-y-6">
+                <flux:field>
+                    <flux:label>{{ __('Avatar Type') }}</flux:label>
+                    <flux:radio.group wire:model.live="avatar_type" variant="cards" class="grid grid-cols-3 gap-4">
+                        <flux:radio value="initials" label="{{ __('Initials') }}" />
+                        <flux:radio value="icon" label="{{ __('Icon') }}" />
+                        <flux:radio value="image" label="{{ __('Photo') }}" />
+                    </flux:radio.group>
+                </flux:field>
+
+                @if($avatar_type === 'icon')
+                    <div class="grid grid-cols-6 gap-4 p-4 border border-zinc-200 dark:border-zinc-800 rounded-xl">
+                        @foreach($this->avatarIcons as $iconName)
+                            <button 
+                                type="button"
+                                wire:click="$set('avatar_icon', '{{ $iconName }}')"
+                                @class([
+                                    'p-2 rounded-lg flex items-center justify-center transition-colors',
+                                    'bg-indigo-500 text-white shadow-md' => $avatar_icon === $iconName,
+                                    'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400' => $avatar_icon !== $iconName,
+                                ])
+                            >
+                                <flux:icon :icon="$iconName" />
+                            </button>
+                        @endforeach
+                    </div>
+                    <flux:error name="avatar_icon" />
+                @endif
+
+                @if($avatar_type === 'image')
+                    <flux:field>
+                        <flux:label>{{ __('Upload Photo') }}</flux:label>
+                        <flux:input type="file" wire:model="avatar_image" accept="image/*" />
+                        <flux:error name="avatar_image" />
+                        
+                        @if ($avatar_image)
+                            <div class="mt-4">
+                                <img src="{{ $avatar_image->temporaryUrl() }}" class="size-20 rounded-full object-cover border-2 border-indigo-500 shadow-sm">
+                            </div>
+                        @elseif ($child->avatar_type === 'image' && $child->hasMedia('avatar'))
+                             <div class="mt-4">
+                                <img src="{{ $child->getFirstMediaUrl('avatar') }}" class="size-20 rounded-full object-cover border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                            </div>
+                        @endif
+                    </flux:field>
+                @endif
+
+                <div class="pt-4">
+                    <flux:button wire:click="save" variant="primary">{{ __('Save Avatar') }}</flux:button>
+                </div>
+            </div>
         </flux:panel>
 
         <flux:panel name="web" class="mt-8">

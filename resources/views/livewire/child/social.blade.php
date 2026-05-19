@@ -14,7 +14,7 @@
         @foreach($searchResults as $result)
             <div wire:key="{{ $result->id }}" class="p-6 bg-white dark:bg-zinc-900 border-2 border-blue-100 dark:border-zinc-800 rounded-[2rem] shadow-sm hover:shadow-md transition">
                 <div class="flex flex-col items-center text-center">
-                    <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($result->pseudonym) }}&color=3B82F6&background=DBEAFE&size=128" class="w-24 h-24 mb-4 rounded-3xl shadow-inner" />
+                    <x-kidi-avatar :model="$result" :circle="false" size="xl" class="size-24 mb-4 rounded-3xl shadow-inner" />
                     <flux:heading size="lg">{{ $result->pseudonym }}</flux:heading>
                     <flux:text size="sm" variant="subtle">{{ __('KidiNet Member') }}</flux:text>
                     

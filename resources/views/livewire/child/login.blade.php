@@ -8,7 +8,7 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             @foreach($children as $child)
                 <button wire:click="selectChild('{{ $child->id }}')" class="group flex flex-col items-center space-y-4 p-6 bg-white dark:bg-zinc-900 rounded-3xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 border-4 border-transparent hover:border-indigo-400">
-                    <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($child->pseudonym) }}&color=7F9CF5&background=EBF4FF&size=128" class="w-32 h-32 rounded-2xl shadow-inner" />
+                    <x-kidi-avatar :model="$child" :circle="false" size="xl" class="size-32 rounded-2xl shadow-inner" />
                     <flux:heading size="lg" class="group-hover:text-indigo-600 transition">{{ $child->pseudonym }}</flux:heading>
                 </button>
             @endforeach
@@ -16,8 +16,9 @@
     @else
         <div class="max-w-md mx-auto bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-2xl border-4 border-indigo-400">
             <div class="flex flex-col items-center mb-8">
-                <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode(\App\Models\ChildProfile::find($selectedChildId)->pseudonym) }}&color=7F9CF5&background=EBF4FF&size=128" class="w-24 h-24 mb-4" />
-                <flux:heading size="lg">{{ __('Hi, :name!', ['name' => \App\Models\ChildProfile::find($selectedChildId)->pseudonym]) }}</flux:heading>
+                @php $selectedChild = \App\Models\ChildProfile::find($selectedChildId) @endphp
+                <x-kidi-avatar :model="$selectedChild" size="xl" class="size-24 mb-4" />
+                <flux:heading size="lg">{{ __('Hi, :name!', ['name' => $selectedChild->pseudonym]) }}</flux:heading>
                 <flux:text>{{ __('Enter your secret password') }}</flux:text>
             </div>
 

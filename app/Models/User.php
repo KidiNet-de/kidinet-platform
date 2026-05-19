@@ -20,7 +20,7 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['family_id', 'name', 'email', 'password', 'vpc_verified_at', 'vpc_method'])]
+#[Fillable(['family_id', 'name', 'email', 'password', 'vpc_verified_at', 'vpc_method', 'avatar_type', 'avatar_icon'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements HasMedia
 {

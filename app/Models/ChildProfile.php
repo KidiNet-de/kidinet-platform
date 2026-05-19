@@ -24,6 +24,8 @@ class ChildProfile extends Model implements HasMedia
         'content_level',
         'password',
         'messenger_enabled',
+        'avatar_type',
+        'avatar_icon',
     ];
 
     /**

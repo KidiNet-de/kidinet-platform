@@ -1,7 +1,7 @@
 <div class="flex h-[90vh] w-full max-w-6xl bg-white dark:bg-zinc-900 rounded-[3rem] shadow-2xl overflow-hidden border-8 border-indigo-200 dark:border-zinc-800">
     <!-- Sidebar -->
     <div class="w-24 bg-indigo-600 dark:bg-zinc-950 flex flex-col items-center py-8 space-y-8">
-        <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($activeChild->pseudonym) }}&color=7F9CF5&background=EBF4FF&size=64" class="w-16 h-16 ring-4 ring-indigo-400" />
+        <x-kidi-avatar :model="$activeChild" size="xl" class="size-16 ring-4 ring-indigo-400" />
         
         <div class="flex-1 flex flex-col space-y-6">
             <button wire:click="switchApp('home')" class="p-3 rounded-2xl transition {{ $currentApp === 'home' ? 'bg-white text-indigo-600' : 'bg-white/10 text-white/70 hover:bg-white/20' }}">

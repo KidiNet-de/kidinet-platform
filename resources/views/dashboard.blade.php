@@ -9,7 +9,7 @@
                     <flux:text>{{ auth()->user()->family->name }}</flux:text>
                     <div class="mt-4 flex -space-x-2">
                         @foreach(auth()->user()->family->childProfiles as $child)
-                            <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($child->pseudonym) }}&color=7F9CF5&background=EBF4FF" size="sm" class="ring-2 ring-white dark:ring-zinc-900" />
+                            <x-kidi-avatar :model="$child" size="sm" class="ring-2 ring-white dark:ring-zinc-900" />
                         @endforeach
                     </div>
                 </div>
@@ -47,7 +47,7 @@
                     @forelse($recentActivity as $log)
                         <div class="flex items-center justify-between text-sm">
                             <div class="flex items-center space-x-3">
-                                <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($log->childProfile->pseudonym) }}&color=7F9CF5&background=EBF4FF" size="xs" />
+                                <x-kidi-avatar :model="$log->childProfile" size="xs" />
                                 <flux:text>
                                     <span class="font-medium">{{ $log->childProfile->pseudonym }}</span>
                                     {{ __('performed') }}

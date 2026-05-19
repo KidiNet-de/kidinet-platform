@@ -56,7 +56,7 @@ new class extends Component
             <div wire:key="{{ $child->id }}" class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm">
                 <div class="p-6">
                     <div class="flex items-center space-x-4 mb-4">
-                        <flux:avatar src="https://ui-avatars.com/api/?name={{ urlencode($child->pseudonym) }}&color=7F9CF5&background=EBF4FF" size="xl" />
+                        <x-kidi-avatar :model="$child" size="xl" />
                         <div>
                             <flux:heading size="lg">{{ $child->pseudonym }}</flux:heading>
                             <flux:text size="sm">{{ __('Born in :year', ['year' => $child->birth_year]) }}</flux:text>
