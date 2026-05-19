@@ -28,7 +28,8 @@ class Conversation extends Model
      */
     public function participants(): BelongsToMany
     {
-        return $this->belongsToMany(ChildProfile::class, 'conversation_participants');
+        return $this->belongsToMany(ChildProfile::class, 'conversation_participants')
+            ->using(ConversationParticipant::class);
     }
 
     /**
