@@ -16,9 +16,15 @@
                 <div class="flex flex-col items-center text-center">
                     <x-kidi-avatar :model="$result" :circle="false" size="xl" class="size-24 mb-4 rounded-3xl shadow-inner" />
                     <flux:heading size="lg">{{ $result->pseudonym }}</flux:heading>
-                    <flux:text size="sm" variant="subtle">{{ __('KidiNet Member') }}</flux:text>
+                    <flux:text size="sm" variant="subtle" class="mb-4">{{ __('KidiNet Member') }}</flux:text>
                     
-                    <flux:button wire:click="startExternalConversation('{{ $result->id }}')" variant="primary" icon="chat-bubble-left-right" class="mt-6 w-full">
+                    @if($result->social_bio)
+                        <div class="px-4 py-3 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl italic text-sm text-zinc-600 dark:text-zinc-400 w-full mb-4">
+                            "{{ $result->social_bio }}"
+                        </div>
+                    @endif
+                    
+                    <flux:button wire:click="startExternalConversation('{{ $result->id }}')" variant="primary" icon="chat-bubble-left-right" class="mt-2 w-full">
                         {{ __('Say Hello!') }}
                     </flux:button>
                 </div>

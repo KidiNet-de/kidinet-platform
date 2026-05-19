@@ -34,8 +34,9 @@ new class extends Component
                         <flux:icon icon="lock-closed" class="text-red-500" />
                     @elseif($log->activity_type === 'search')
                         <flux:icon icon="magnifying-glass" class="text-indigo-500" />
+                    @elseif($log->activity_type === 'ai_chat')
+                        <flux:icon icon="sparkles" class="text-purple-500" />
                     @elseif($log->activity_type === 'youtube_watch')
-                        <flux:icon icon="play-circle" class="text-red-500" />
                     @else
                         <flux:icon icon="finger-print" class="text-zinc-500" />
                     @endif
@@ -56,6 +57,8 @@ new class extends Component
                             <p class="text-red-600 dark:text-red-400 font-medium">{{ __('Blocked attempt to visit:') }} <span class="font-mono">{{ $log->metadata['url'] ?? 'Unknown' }}</span></p>
                         @elseif($log->activity_type === 'search')
                             <p>{{ __('Searched for:') }} <span class="font-bold italic">"{{ $log->metadata['query'] ?? '...' }}"</span></p>
+                        @elseif($log->activity_type === 'ai_chat')
+                            <p>{{ __('Message to AI:') }} <span class="font-medium">"{{ $log->metadata['message'] ?? '...' }}"</span></p>
                         @elseif($log->activity_type === 'youtube_watch')
                              <p>{{ __('Watched Video ID:') }} <span class="font-mono">{{ $log->metadata['video_id'] ?? 'Unknown' }}</span></p>
                             @if(isset($log->metadata['duration']))

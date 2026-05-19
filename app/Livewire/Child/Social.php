@@ -28,9 +28,11 @@ class Social extends Component
         }
 
         // Search for children globally, excluding self and immediate family (those are in messenger)
+        // Must have messenger enabled AND social discovery enabled to be found
         $this->searchResults = ChildProfile::where('pseudonym', 'like', "%{$this->search}%")
             ->where('family_id', '!=', $this->activeChild->family_id)
-            ->where('messenger_enabled', true) // Must have messenger enabled to be found
+            ->where('messenger_enabled', true)
+            ->where('social_discovery_enabled', true)
             ->limit(10)
             ->get();
     }

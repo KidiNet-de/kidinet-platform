@@ -17,7 +17,7 @@
             @endforeach
 
             @if($activeChild->messenger_enabled && !$activeChild->applications->contains('slug', 'kidi-messenger'))
-                <button wire:click="switchApp('messenger')" class="p-3 rounded-2xl transition {{ $currentApp === 'messenger' ? 'bg-white text-indigo-600' : 'bg-white/10 text-white/70 hover:bg-white/20' }}">
+                <button wire:click="switchApp('kidi-messenger')" class="p-3 rounded-2xl transition {{ $currentApp === 'kidi-messenger' ? 'bg-white text-indigo-600' : 'bg-white/10 text-white/70 hover:bg-white/20' }}">
                     <flux:icon icon="chat-bubble-left-right" size="lg" />
                 </button>
             @endif
@@ -61,8 +61,8 @@
                         </button>
                     @endforeach
                     
-                    @if($activeChild->messenger_enabled)
-                         <button wire:click="switchApp('messenger')" class="p-8 bg-white dark:bg-zinc-900 rounded-[2rem] shadow-lg text-center hover:scale-105 transition border-4 border-transparent hover:border-indigo-400">
+                    @if($activeChild->messenger_enabled && !$activeChild->applications->contains('slug', 'kidi-messenger'))
+                         <button wire:click="switchApp('kidi-messenger')" class="p-8 bg-white dark:bg-zinc-900 rounded-[2rem] shadow-lg text-center hover:scale-105 transition border-4 border-transparent hover:border-indigo-400">
                             <div class="bg-indigo-100 dark:bg-indigo-900/30 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 text-indigo-600">
                                 <flux:icon icon="chat-bubble-left-right" class="w-10 h-10" />
                             </div>
@@ -71,12 +71,16 @@
                         </button>
                     @endif
                 </div>
-            @elseif($currentApp === 'messenger')
+            @elseif($currentApp === 'kidi-messenger' || $currentApp === 'messenger')
                 <livewire:child.messenger.chat :activeChild="$activeChild" />
             @elseif($currentApp === 'kidi-social')
                 <livewire:child.social :activeChild="$activeChild" />
             @elseif($currentApp === 'kidi-browser')
                 <livewire:child.browser :activeChild="$activeChild" />
+            @elseif($currentApp === 'kidi-youtube')
+                <livewire:child.youtube :activeChild="$activeChild" />
+            @elseif($currentApp === 'kidi-companion')
+                <livewire:child.companion :activeChild="$activeChild" />
             @else
                 <div class="h-full flex flex-col items-center justify-center text-center">
                     <flux:icon icon="puzzle-piece" size="xl" class="text-zinc-300 dark:text-zinc-700 mb-4" />

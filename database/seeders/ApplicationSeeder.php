@@ -23,13 +23,25 @@ class ApplicationSeeder extends Seeder
                 'slug' => 'kidi-messenger',
                 'name' => 'KidiMessenger',
                 'icon' => 'chat-bubble-left-right',
-                'description' => 'Internal family-only communication.',
+                'description' => 'Safe internal chat for siblings and family.',
             ],
             [
                 'slug' => 'kidi-browser',
                 'name' => 'KidiBrowser',
                 'icon' => 'globe-alt',
                 'description' => 'Zero-Trust web browsing for kids.',
+            ],
+            [
+                'slug' => 'kidi-youtube',
+                'name' => 'KidiYouTube',
+                'icon' => 'play-circle',
+                'description' => 'Watch safe videos from approved channels.',
+            ],
+            [
+                'slug' => 'kidi-companion',
+                'name' => 'KidiCompanion',
+                'icon' => 'sparkles',
+                'description' => 'Your AI friend for safe chatting and learning.',
             ],
         ];
 
