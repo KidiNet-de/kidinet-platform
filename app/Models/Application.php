@@ -25,6 +25,7 @@ class Application extends Model
     public function childProfiles(): BelongsToMany
     {
         return $this->belongsToMany(ChildProfile::class, 'child_application')
+            ->using(ChildApplication::class)
             ->withPivot('settings', 'is_enabled')
             ->withTimestamps();
     }

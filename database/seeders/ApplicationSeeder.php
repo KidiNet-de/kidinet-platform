@@ -25,6 +25,12 @@ class ApplicationSeeder extends Seeder
                 'icon' => 'chat-bubble-left-right',
                 'description' => 'Internal family-only communication.',
             ],
+            [
+                'slug' => 'kidi-browser',
+                'name' => 'KidiBrowser',
+                'icon' => 'globe-alt',
+                'description' => 'Zero-Trust web browsing for kids.',
+            ],
         ];
 
         foreach ($apps as $app) {

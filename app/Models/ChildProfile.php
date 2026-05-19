@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -43,7 +44,8 @@ class ChildProfile extends Model implements HasMedia
      */
     public function conversations(): BelongsToMany
     {
-        return $this->belongsToMany(Conversation::class, 'conversation_participants');
+        return $this->belongsToMany(Conversation::class, 'conversation_participants')
+            ->using(ConversationParticipant::class);
     }
 
     /**
@@ -92,6 +94,7 @@ class ChildProfile extends Model implements HasMedia
     public function applications(): BelongsToMany
     {
         return $this->belongsToMany(Application::class, 'child_application')
+            ->using(ChildApplication::class)
             ->withPivot('settings', 'is_enabled')
             ->withTimestamps();
     }
